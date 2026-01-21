@@ -1,3 +1,4 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -246,12 +247,14 @@ function addToCart(name, price, img){
     setCart(cart);
     updateCartCount();
 }
+
 document.addEventListener("DOMContentLoaded", () => {
     updateCartCount();
     document.querySelectorAll(".add-cart").forEach(btn => {
         btn.addEventListener("click", () => {
             addToCart(btn.dataset.name, btn.dataset.price, btn.dataset.img);
-            window.location.href = "cart.html";
+            // ESKI: window.location.href = "cart.html";
+            // ENDİ: avtomatik cart.html ga o‘tmaydi
         });
     });
 });

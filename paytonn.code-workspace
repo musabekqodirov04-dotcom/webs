@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../paytonn"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "web"
+	}
+}
