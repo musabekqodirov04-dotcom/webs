@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Savat | Tech House</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <main class="content">
+        <section class="category-section">
+            <button style="width: 50px; height: 50px; border: none; background-color: #064e3b; border-radius: 50%;"><a href="./index.html" style=" text-decoration: none; color: white;"><b>Menu</b></a></button>
+            <h2 class="category-title">🛒 Savat</h2>
+            
+            <div id="cartItems"></div>
+
+            <div id="cartSummary" class="cart-summary" style="display:none;">
+                <div class="cart-total">
+                    Jami: <span id="totalSum">0</span> so'm
+                </div>
+                <button class="clear-cart" onclick="clearCart()">Savatni tozalash</button>
+            </div>
+        </section>
+    </main>
+
+</div>
+
+<script>
+function getCart(){
+    return JSON.parse(localStorage.getItem("cart") || "[]");
+}
+
+function setCart(cart){
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function renderCart(){
+    const cart = getCart();
+    const box = document.getElementById("cartItems");
+    const summary = document.getElementById("cartSummary");
+    const totalEl = document.getElementById("totalSum");
+
+    box.innerHTML = "";
+
+    if(cart.length === 0){
+        box.innerHTML = `<div class="empty-cart">Savat bo‘sh</div>`;
+        summary.style.display = "none";
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        total += item.price * item.qty;
+
+        box.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.img}" class="cart-img">
+                <div class="cart-info">
+                    <h3>${item.name}</h3>
+                    <p>Narxi: ${item.price.toLocaleString()} so'm</p>
+                    <div class="cart-qty">Soni: ${item.qty}</div>
+                </div>
+                <div class="cart-actions">
+                    <div class="cart-item-sum">
+                        ${(item.price * item.qty).toLocaleString()} so'm
+                    </div>
+                    <button class="remove-btn" onclick="removeItem(${index})">
+                        O‘chirish
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+
+    totalEl.textContent = total.toLocaleString();
+    summary.style.display = "flex";
+}
+
+function removeItem(index){
+    const cart = getCart();
+    cart.splice(index, 1);
+    setCart(cart);
+    renderCart();
+}
+
+function clearCart(){
+    localStorage.removeItem("cart");
+    renderCart();
+}
+
+document.addEventListener("DOMContentLoaded", renderCart);
+
+</script>
+
+</body>
+</html>
